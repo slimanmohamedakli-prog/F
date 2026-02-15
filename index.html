@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Shop - Trekking Gear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* Welcome Animation */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeOut 1s ease-in-out 3s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .welcome-text {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            animation: slideUp 1s ease-out, glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            }
+            to {
+                text-shadow: 0 0 40px rgba(255,255,255,0.8), 0 0 60px rgba(59, 130, 246, 0.5);
+            }
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-top: 30px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(30, 58, 95, 0.7), rgba(30, 58, 95, 0.5)), 
+                        url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-btn {
+            background: white;
+            color: #1e3a5f;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: #f8fafc;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 80px 20px;
+            background: #f8fafc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 50px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            color: #3d7ab5;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 10px;
+        }
+
+        .product-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .product-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1e3a5f;
+        }
+
+        .order-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background: #2d5a87;
+        }
+
+        /* Order Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3d7ab5;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1e3a5f, #3d7ab5);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Admin Panel */
+        .admin-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #1e3a5f;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .admin-btn:hover {
+            background: #2d5a87;
+            transform: translateY(-3px);
+        }
+
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-panel.active {
+            display: flex;
+        }
+
+        .admin-content {
+            background: white;
+            width: 95%;
+            max-width: 1000px;
+            max-height: 90vh;
+            border-radius: 20px;
+            overflow: hidden;
+            animation: slideIn 0.3s ease;
+        }
+
+        .admin-header {
+            background: #1e3a5f;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-body {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1e3a5f, #3d7ab5);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .orders-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+
+        .orders-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .visitors-list {
+            margin-top: 30px;
+        }
+
+        .visitor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Code Input */
+        .code-input-section {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .code-input {
+            width: 200px;
+            padding: 15px;
+            font-size: 1.2rem;
+            text-align: center;
+            border: 3px solid #e2e8f0;
+            border-radius: 10px;
+            margin: 20px 0;
+            letter-spacing: 5px;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: #3d7ab5;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .welcome-text {
+                font-size: 2rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Welcome Animation -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-text">US SHOP</div>
+        <div style="color: white; font-size: 1.2rem; margin-top: 20px; opacity: 0.9;">Trekking & Outdoor Gear</div>
+        <div class="loader"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">متجر متخصص في معدات التريكو</div>
+            <h1>حوايج التريكو<br>الأصلية والعصرية</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9;">أفضل الملابس والمعدات للمغامرات الجبلية</p>
+            <button class="hero-btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                اكتشف المنتجات
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">منتجاتنا المميزة</h2>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be inserted here -->
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">طلب منتج</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="selectedProductInfo" style="margin-bottom: 20px; padding: 15px; background: #f0f9ff; border-radius: 10px;">
+                <!-- Product info will be inserted here -->
+            </div>
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label class="form-label">الاسم الكامل</label>
+                    <input type="text" class="form-input" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="tel" class="form-input" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الولاية</label>
+                    <select class="form-input" name="state" required>
+                        <option value="">اختر الولاية</option>
+                        <option value="الجزائر العاصمة">الجزائر العاصمة</option>
+                        <option value="وهران">وهران</option>
+                        <option value="قسنطينة">قسنطينة</option>
+                        <option value="عنابة">عنابة</option>
+                        <option value="سطيف">سطيف</option>
+                        <option value="تلمسان">تلمسان</option>
+                        <option value="البليدة">البليدة</option>
+                        <option value="باتنة">باتنة</option>
+                        <option value="بسكرة">بسكرة</option>
+                        <option value="وادي سوف">وادي سوف</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">المقاس</label>
+                    <select class="form-input" name="size" required>
+                        <option value="">اختر المقاس</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الكمية</label>
+                    <input type="number" class="form-input" name="quantity" min="1" value="1" required>
+                </div>
+                <button type="submit" class="submit-btn">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Button -->
+    <button class="admin-btn" onclick="openAdminLogin()">
+        <i class="fas fa-lock" style="margin-left: 8px;"></i>
+        لوحة التحكم
+    </button>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title">تسجيل الدخول</h3>
+                <button class="close-btn" onclick="closeAdminLogin()">&times;</button>
+            </div>
+            <div class="code-input-section">
+                <p style="color: #64748b; margin-bottom: 10px;">أدخل كود المسؤول</p>
+                <input type="password" class="code-input" id="adminCode" placeholder="••••••••" maxlength="8">
+                <br>
+                <button class="submit-btn" onclick="checkAdminCode()" style="width: auto; padding: 12px 40px;">
+                    دخول
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2 style="font-size: 1.5rem;">
+                    <i class="fas fa-chart-line" style="margin-left: 10px;"></i>
+                    لوحة التحكم - US Shop
+                </h2>
+                <button class="close-btn" style="color: white;" onclick="closeAdminPanel()">&times;</button>
+            </div>
+            <div class="admin-body">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalOrders">0</div>
+                        <div class="stat-label">إجمالي الطلبات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalVisitors">0</div>
+                        <div class="stat-label">عدد الزوار</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="todayOrders">0</div>
+                        <div class="stat-label">طلبات اليوم</div>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.3rem; font-weight: 700; color: #1e3a5f; margin-bottom: 20px;">
+                    <i class="fas fa-shopping-bag" style="margin-left: 10px;"></i>
+                    الطلبيات الأخيرة
+                </h3>
+                <div style="overflow-x: auto;">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>المنتج</th>
+                                <th>العميل</th>
+                                <th>الهاتف</th>
+                                <th>الولاية</th>
+                                <th>المقاس</th>
+                                <th>الكمية</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="font-size: 1.3rem; font-weight: 700; color: #1e3a5f; margin: 30px 0 20px;">
+                    <i class="fas fa-users" style="margin-left: 10px;"></i>
+                    آخر الزوار
+                </h3>
+                <div class="visitors-list" id="visitorsList">
+                    <!-- Visitors will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="notification" style="display: none; position: fixed; top: 20px; right: 20px; background: #10b981; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); z-index: 3000; animation: slideIn 0.3s ease;">
+        <i class="fas fa-check-circle" style="margin-left: 10px;"></i>
+        <span id="notificationText">تم بنجاح!</span>
+    </div>
+
+    <script>
+        // Products Data
+        const products = [
+            {
+                id: 1,
+                name: "بدلة تريكو كلاسيك",
+                category: "trekking",
+                price: 8500,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                short: "شورت قصير",
+                jeans: "جين مرن",
+                type: "كلاسيك"
+            },
+            {
+                id: 2,
+                name: "بدلة تريكو سبورت",
+                category: "trekking",
+                price: 9200,
+                image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                short: "شورت رياضي",
+                jeans: "جين رياضي",
+                type: "سبورت"
+            },
+            {
+                id: 3,
+                name: "بدلة تريكو بريميوم",
+                category: "trekking",
+                price: 11500,
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                short: "شورت بريميوم",
+                jeans: "جين فاخر",
+                type: "بريميوم"
+            },
+            {
+                id: 4,
+                name: "بدلة تريكو صيفي",
+                category: "trekking",
+                price: 7800,
+                image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                short: "شورت خفيف",
+                jeans: "جين خفيف",
+                type: "صيفي"
+            },
+            {
+                id: 5,
+                name: "بدلة تريكو شتوي",
+                category: "trekking",
+                price: 12500,
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                short: "شورت داخلي",
+                jeans: "جين سميك",
+                type: "شتوي"
+            }
+        ];
+
+        // Data Storage
+        let orders = JSON.parse(localStorage.getItem('usShopOrders')) || [];
+        let visitors = JSON.parse(localStorage.getItem('usShopVisitors')) || [];
+
+        // Track Visitor
+        function trackVisitor() {
+            const visitor = {
+                id: Date.now(),
+                ip: 'مستخدم ' + Math.floor(Math.random() * 1000),
+                time: new Date().toLocaleString('ar-DZ'),
+                userAgent: navigator.userAgent.substring(0, 50) + '...'
+            };
+            visitors.unshift(visitor);
+            if (visitors.length > 50) visitors = visitors.slice(0, 50);
+            localStorage.setItem('usShopVisitors', JSON.stringify(visitors));
+        }
+
+        // Initialize
+        window.onload = function() {
+            trackVisitor();
+            renderProducts();
+
+            // Remove welcome overlay after animation
+            setTimeout(() => {
+                document.getElementById('welcomeOverlay').style.display = 'none';
+            }, 4000);
+        };
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div style="overflow: hidden;">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.type}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-details">
+                            <span class="product-detail-item">
+                                <i class="fas fa-tshirt"></i> ${product.short}
+                            </span>
+                            <span class="product-detail-item">
+                                <i class="fas fa-user"></i> ${product.jeans}
+                            </span>
+                        </div>
+                        <div class="product-price">${product.price.toLocaleString()} د.ج</div>
+                        <button class="order-btn" onclick="openOrderModal(${product.id})">
+                            <i class="fas fa-shopping-cart" style="margin-left: 8px;"></i>
+                            اطلب الآن
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Order Modal
+        let selectedProduct = null;
+
+        function openOrderModal(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            document.getElementById('selectedProductInfo').innerHTML = `
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="${selectedProduct.image}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px;">
+                    <div>
+                        <div style="font-weight: 700; color: #1e3a5f;">${selectedProduct.name}</div>
+                        <div style="color: #3d7ab5; font-weight: 600;">${selectedProduct.price.toLocaleString()} د.ج</div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.getElementById('orderForm').reset();
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const order = {
+                id: Date.now(),
+                productId: selectedProduct.id,
+                productName: selectedProduct.name,
+                productPrice: selectedProduct.price,
+                customerName: formData.get('name'),
+                phone: formData.get('phone'),
+                state: formData.get('state'),
+                size: formData.get('size'),
+                quantity: parseInt(formData.get('quantity')),
+                total: selectedProduct.price * parseInt(formData.get('quantity')),
+                date: new Date().toLocaleString('ar-DZ'),
+                status: 'pending'
+            };
+
+            orders.unshift(order);
+            localStorage.setItem('usShopOrders', JSON.stringify(orders));
+
+            closeModal();
+            showNotification('تم إرسال طلبك بنجاح! سنتصل بك قريباً');
+        }
+
+        // Admin Functions
+        function openAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('active');
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+            document.getElementById('adminCode').value = '';
+        }
+
+        function checkAdminCode() {
+            const code = document.getElementById('adminCode').value;
+            if (code === 'youcef11') {
+                closeAdminLogin();
+                openAdminPanel();
+            } else {
+                showNotification('كود خاطئ!', 'error');
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adminPanel').classList.add('active');
+            updateAdminStats();
+            renderOrders();
+            renderVisitors();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+
+        function updateAdminStats() {
+            document.getElementById('totalOrders').textContent = orders.length;
+            document.getElementById('totalVisitors').textContent = visitors.length;
+
+            const today = new Date().toDateString();
+            const todayOrders = orders.filter(o => new Date(o.date).toDateString() === today).length;
+            document.getElementById('todayOrders').textContent = todayOrders;
+        }
+
+        function renderOrders() {
+            const tbody = document.getElementById('ordersTableBody');
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 30px; color: #64748b;">لا توجد طلبيات بعد</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = orders.map((order, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td style="font-weight: 600;">${order.productName}</td>
+                    <td>${order.customerName}</td>
+                    <td>${order.phone}</td>
+                    <td>${order.state}</td>
+                    <td>${order.size}</td>
+                    <td>${order.quantity}</td>
+                    <td>${order.date}</td>
+                    <td>
+                        <span class="status-badge status-pending">
+                            ${order.status === 'pending' ? 'قيد الانتظار' : 'مكتمل'}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderVisitors() {
+            const list = document.getElementById('visitorsList');
+            if (visitors.length === 0) {
+                list.innerHTML = '<div style="text-align: center; color: #64748b;">لا يوجد زوار مسجلين</div>';
+                return;
+            }
+
+            list.innerHTML = visitors.slice(0, 10).map(v => `
+                <div class="visitor-item">
+                    <div>
+                        <i class="fas fa-user" style="color: #3d7ab5; margin-left: 10px;"></i>
+                        ${v.ip}
+                    </div>
+                    <div style="color: #64748b; font-size: 0.9rem;">${v.time}</div>
+                </div>
+            `).join('');
+        }
+
+        // Notification
+        function showNotification(message, type = 'success') {
+            const notif = document.getElementById('notification');
+            const text = document.getElementById('notificationText');
+
+            text.textContent = message;
+            notif.style.background = type === 'error' ? '#ef4444' : '#10b981';
+            notif.style.display = 'block';
+
+            setTimeout(() => {
+                notif.style.display = 'none';
+            }, 3000);
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+            if (event.target.classList.contains('admin-panel')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
